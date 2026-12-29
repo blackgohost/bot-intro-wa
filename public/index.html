@@ -1,0 +1,108 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><title>Bot Intro</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef3f0;--card:#fff;--tx:#0d1f17;--mut:#66756d;--line:#dfe7e2;--ac:#0a8f5b;--bub:#d9fdd3;--red:#e5383b}
+@media(prefers-color-scheme:dark){:root{--bg:#07110d;--card:#14211b;--tx:#eefaf3;--mut:#8fa398;--line:#24352c;--ac:#22b577;--bub:#0b4d38}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px -apple-system,"SF Pro Text",system-ui,sans-serif}
+[hidden]{display:none!important}
+section{display:none;max-width:460px;margin:auto;padding:calc(24px + env(safe-area-inset-top)) 16px 110px}section.on{display:block;animation:in .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{transform:translateY(16px);opacity:0}}
+#splash,#login{text-align:center;padding-top:22vh}
+.ikon{width:92px;height:92px;margin:auto;border-radius:24px;background:linear-gradient(160deg,#34d399,#066b45);display:grid;place-items:center;box-shadow:0 14px 34px #0a8f5b55;animation:pop .8s cubic-bezier(.3,1.6,.5,1)}
+.ikon svg{width:52px;fill:#fff}@keyframes pop{from{transform:scale(0) rotate(-20deg)}}
+h1{font-size:32px;letter-spacing:-.5px;margin:16px 0 4px}h2{font-size:20px;margin:26px 4px 10px}
+p{color:var(--mut);font-size:14px;margin:8px 4px;line-height:1.45}
+.card{background:var(--card);border-radius:20px;padding:6px 16px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+input,textarea,button{font:inherit;color:inherit}
+input,textarea{width:100%;border:0;background:var(--bg);border-radius:12px;padding:13px;margin:8px 0}
+textarea{min-height:150px;resize:vertical}
+:focus-visible{outline:2px solid var(--ac)}
+button{width:100%;border:0;border-radius:14px;padding:14px;margin-top:10px;background:var(--ac);color:#fff;font-weight:600;transition:transform .15s}button:active{transform:scale(.97)}
+.teks{width:auto;margin:0;padding:8px;background:none;color:var(--red)}
+#hero{display:flex;align-items:center;gap:14px;padding:18px 16px;margin-top:14px}
+#titik{width:14px;height:14px;border-radius:50%;background:var(--red)}.on #titik.ok{background:#22c55e;box-shadow:0 0 0 6px #22c55e33}
+#st{font-weight:600;text-transform:capitalize}
+#kode{display:flex;justify-content:center;gap:4px;margin:12px 0}
+#kode b{width:11%;padding:10px 0;text-align:center;background:var(--bg);border-radius:10px;font-size:22px}#kode b:nth-child(4){margin-right:10px}
+input[type=checkbox]{appearance:none;flex:none;width:51px;height:31px;border-radius:16px;background:var(--line);padding:0;margin:0;position:relative}
+input[type=checkbox]:after{content:"";position:absolute;width:27px;height:27px;top:2px;left:2px;border-radius:50%;background:#fff;transition:.2s}
+input:checked[type=checkbox]{background:var(--ac)}input:checked[type=checkbox]:after{left:22px}
+#bubble{background:var(--bub);border-radius:4px 18px 18px 18px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+nav button{margin:0;background:none;color:var(--mut);padding:10px;font-size:14px}nav button.aktif{color:var(--ac);background:var(--bg)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#login{padding:0 0 32px;min-height:100vh;text-align:left}
+.atas{background:linear-gradient(165deg,#0f3d2b,#0a8f5b 70%,#34d399);color:#fff;text-align:center;padding:calc(56px + env(safe-area-inset-top)) 16px 96px;border-radius:0 0 36px 36px;position:relative;overflow:hidden}
+.atas:after{content:"";position:absolute;left:0;right:0;bottom:0;height:54px;background:#ffffff1f;clip-path:polygon(0 100%,8% 30%,15% 80%,24% 0,33% 75%,43% 25%,52% 85%,62% 10%,71% 70%,81% 20%,90% 80%,96% 40%,100% 100%)}
+.atas .ikon{background:#ffffff26;box-shadow:none}.atas p{color:#ffffffcc}
+form{margin:-56px 16px 0;position:relative;background:var(--card);border-radius:26px;padding:22px 18px;box-shadow:0 18px 40px #0003}
+.sandi{position:relative}.sandi input{padding-right:100px}.sandi button{position:absolute;right:4px;top:12px;width:auto;margin:0;padding:8px;background:none;color:var(--ac);font-size:14px}
+#err{color:var(--red);text-align:center;min-height:20px;margin:8px 0 0}.goyang{animation:goyang .4s}
+@keyframes goyang{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.av{width:52px;height:52px;flex:none;border-radius:50%;background:var(--line) center/cover;display:grid;place-items:center;font-weight:700}
+.kepala{display:flex;align-items:center;gap:12px;padding:12px 0}.kepala .teks{margin-left:auto}.kepala p{margin:2px 0 0}
+.card+.card{margin-top:12px}details p{white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head><body>
+<svg hidden><symbol id="logo" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 012 2v11a2 2 0 01-2 2H9l-5 4v-4a2 2 0 01-2-2V5a2 2 0 012-2z"/></symbol></svg>
+<section id="splash" class="on"><div class="ikon"><svg viewBox="0 0 24 24"><use href="#logo"/></svg></div><h1>Bot Intro</h1><p>Sambut setiap anggota baru</p></section>
+<section id="login"><div class="atas"><div class="ikon"><svg viewBox="0 0 24 24"><use href="#logo"/></svg></div><h1>Stone Forest</h1><p>Panel bot sambutan</p></div>
+<form id="form"><b>Masuk ke dashboard</b>
+<div class="sandi"><input id="pw" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required><button type="button" id="lihat">Lihat</button></div>
+<button id="masuk">Masuk</button><p id="err" role="alert"></p></form></section>
+<section id="home"><h1>Bot Intro</h1>
+<div class="card" id="hero"><span id="titik"></span><div><div id="st">Memuat…</div><p style="margin:0">Status WhatsApp</p></div></div>
+<div data-tab="perangkat"><div id="akun" hidden><h2>Profil bot</h2><div class="card"><div class="kepala"><div class="av" id="pfoto"></div><div><b id="pnama"></b><p id="pnomor"></p></div></div></div></div>
+<h2>Kelola koneksi</h2><div class="card"><div class="row"><span>Tersambung selama</span><span id="lama">-</span></div></div>
+<button id="sambung">Sambung ulang</button><div id="taut"><h2>Tautkan dengan kode</h2><div class="card">
+<input id="nomor" inputmode="tel" placeholder="Nomor WA bot, contoh 0812…" aria-label="Nomor WA bot"><button id="pair">Buat kode pairing</button>
+<div id="kode"></div><button id="salin" hidden>Salin kode</button>
+<p>Buka WhatsApp, Perangkat tertaut, Tautkan perangkat, lalu pilih “Tautkan dengan nomor telepon” dan masukkan kode.</p></div></div>
+<button id="putus" style="background:var(--red)">Putuskan perangkat</button><button id="keluar" class="teks" style="width:100%">Keluar dari dashboard</button></div>
+<div data-tab="grup" hidden><h2>Grup aktif</h2><div id="daftar"></div><button id="segar">Perbarui info grup</button>
+<div class="card" style="margin-top:12px"><input id="link" placeholder="Tempel link undangan grup" aria-label="Link grup"></div><button id="tambah">Tambah grup</button></div>
+<div data-tab="pesan" hidden><h2>Sambutan</h2><div class="card"><div class="row"><span>Kirim otomatis</span><input type="checkbox" id="aktif" aria-label="Kirim otomatis"></div>
+<textarea id="pesan" aria-label="Pesan intro"></textarea></div><p>{nama} menandai anggota baru, {grup} menjadi nama grup.</p>
+<h2>Pratinjau</h2><div id="bubble"></div><button id="simpan">Simpan</button></div>
+<nav><button data-ke="perangkat" class="aktif">Perangkat</button><button data-ke="grup">Grup</button><button data-ke="pesan">Pesan</button></nav></section>
+<script>
+const $=id=>document.getElementById(id),semua=q=>document.querySelectorAll(q);let token='',isi=false;
+const buka=id=>semua('section').forEach(s=>s.classList.toggle('on',s.id===id));
+async function api(p,body){const r=await fetch('/api/'+p,{method:body?'POST':'GET',headers:{'Content-Type':'application/json','x-token':token},body:body&&JSON.stringify(body)});
+const d=await r.json();if(!r.ok){if(r.status===401&&p!=='login'){token='';buka('login')}throw Error(d.error)}return d}
+setTimeout(()=>buka('login'),1800);
+semua('nav button').forEach(b=>b.onclick=()=>{semua('nav button').forEach(x=>x.classList.toggle('aktif',x===b));semua('[data-tab]').forEach(t=>t.hidden=t.dataset.tab!==b.dataset.ke)});
+const pratinjau=()=>$('bubble').textContent=$('pesan').value.replaceAll('{nama}','Budi').replaceAll('{grup}',$('daftar').querySelector('span')?.textContent||'Nama Grup');
+$('pesan').oninput=pratinjau;
+const el=(t,c,x)=>Object.assign(document.createElement(t),{className:c||'',textContent:x||''});
+function avatar(n,url,nama){n.textContent=url?'':(nama||'?')[0].toUpperCase();n.style.backgroundImage=url?`url("${url}")`:''}
+function tampil(d){$('daftar').replaceChildren(...d.map(g=>{const k=el('div','card'),r=el('div','kepala'),f=el('div','av'),t=el('div'),x=el('button','teks','Hapus');
+avatar(f,g.foto,g.nama);t.append(el('span','',g.nama));
+t.append(el('p','',g.keluar?'Bot sudah tidak di grup ini':g.anggota?`${g.anggota} anggota, ${g.admin} admin. Bot ${g.botAdmin?'admin':'anggota biasa'}`:'Info belum dimuat'));
+x.onclick=async()=>{if(confirm('Hapus grup ini?')){await api('grup/hapus',{id:g.id});muatInfo()}};r.append(f,t,x);k.append(r);
+if(g.deskripsi){const i=el('details');i.append(el('summary','','Deskripsi grup'),el('p','',g.deskripsi));k.append(i)}return k}));
+if(!d.length)$('daftar').append(el('p','','Belum ada grup. Tempel link undangan di bawah.'));pratinjau()}
+async function muatInfo(){const d=(await api('status')).cfg.daftar;tampil(d);const info=await api('grup/info');if(info.length)tampil(info)}
+function kode(k){$('kode').replaceChildren(...[...k].map(c=>Object.assign(document.createElement('b'),{textContent:c})));$('salin').hidden=!k;$('salin').dataset.k=k}
+async function cek(){if(!token)return;const d=await api('status');$('st').textContent=d.status;const ok=d.status==='terhubung';
+$('titik').className=ok?'ok':'';$('taut').hidden=ok;$('putus').hidden=!ok;if(ok)kode('');
+$('akun').hidden=!d.profil;if(d.profil){$('pnama').textContent=d.profil.nama;$('pnomor').textContent='+'+d.profil.nomor;avatar($('pfoto'),d.profil.foto,d.profil.nama)}
+const m=d.sejak?Math.floor((Date.now()-d.sejak)/60000):-1;$('lama').textContent=m<0?'-':`${Math.floor(m/60)} jam ${m%60} mnt`;
+if(ok&&!muat){muat=true;muatInfo().catch(()=>muat=false)}
+if(!isi){isi=true;$('aktif').checked=d.cfg.aktif;$('pesan').value=d.cfg.pesan;tampil(d.cfg.daftar)}}
+$('form').onsubmit=async e=>{e.preventDefault();const b=$('masuk');b.disabled=true;b.textContent='Memeriksa…';
+try{token=(await api('login',{password:$('pw').value})).token;$('err').textContent='';$('pw').value='';isi=muat=false;buka('home');cek()}
+catch(x){$('err').textContent=x.message;$('form').classList.remove('goyang');void $('form').offsetWidth;$('form').classList.add('goyang')}
+b.disabled=false;b.textContent='Masuk'};
+$('lihat').onclick=()=>{const t=$('pw').type==='password';$('pw').type=t?'text':'password';$('lihat').textContent=t?'Sembunyikan':'Lihat'};
+$('sambung').onclick=()=>api('sambung',{});$('segar').onclick=()=>muatInfo().catch(e=>alert(e.message));
+$('keluar').onclick=async()=>{await api('keluar',{});token='';buka('login')};
+$('pair').onclick=async()=>{try{kode((await api('pairing',{nomor:$('nomor').value})).kode)}catch(e){alert(e.message)}};
+$('salin').onclick=()=>navigator.clipboard.writeText($('salin').dataset.k).then(()=>{$('salin').textContent='Tersalin';setTimeout(()=>$('salin').textContent='Salin kode',1500)});
+$('tambah').onclick=async()=>{try{await api('grup',{link:$('link').value});$('link').value='';await muatInfo()}catch(e){alert(e.message)}};
+$('simpan').onclick=async()=>{try{await api('config',{aktif:$('aktif').checked,pesan:$('pesan').value});$('simpan').textContent='Tersimpan';setTimeout(()=>$('simpan').textContent='Simpan',1500)}catch(e){alert(e.message)}};
+$('putus').onclick=()=>{if(confirm('Putuskan perangkat WhatsApp?'))api('putus',{})};
+setInterval(()=>cek().catch(()=>{}),3000);
+</script></body></html>

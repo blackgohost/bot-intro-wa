@@ -1,0 +1,11 @@
+PASANG DI HP ANDROID (Termux, pasang dari F-Droid)
+1. pkg update && pkg install nodejs git unzip
+2. termux-setup-storage
+3. unzip ~/storage/downloads/bot-intro-wa.zip -d ~ && cd ~/bot-intro-wa
+4. npm install
+5. termux-wake-lock && npm start
+6. Buka http://localhost:3000 di Chrome, lalu menu > Tambahkan ke layar utama.
+
+Password: STONE FOREST
+Tautkan perangkat, tambahkan grup lewat link undangan (nomor bot harus sudah jadi anggota), edit pesan, tekan Simpan.
+Bot hanya menyapa selama server berjalan.
